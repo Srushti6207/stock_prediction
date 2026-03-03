@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1><a href="index.html" class="logo-link">Stock Prediction</a></h1>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="watchlist.html" class="nav-link">Watchlist</a>
+            </nav>
+            <div class="search-wrap">
+                <input type="text" id="searchInput" placeholder="Search by symbol or name..." autocomplete="off">
+                <ul id="searchResults" class="search-results"></ul>
+            </div>
+            <div class="market-status" id="marketStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Loading...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="company-card" id="companyCard">
+            <h2 id="companyName">—</h2>
+            <p id="companySector" class="muted">—</p>
+            <p id="companyDesc" class="company-desc">Search and select a symbol to view company details.</p>
+        </section>
+
+        <section class="price-section">
+            <div class="current-price">
+                <span class="symbol-display" id="symbolDisplay">AAPL</span>
+                <span class="price-value" id="currentPrice">—</span>
+                <span class="price-change" id="priceChange"></span>
+            </div>
+            <p class="updated" id="priceUpdated"></p>
+        </section>
+
+        <section class="chart-section">
+            <div class="chart-toolbar">
+                <div class="range-tabs">
+                    <button type="button" class="range-btn active" data-range="1D">1D</button>
+                    <button type="button" class="range-btn" data-range="1W">1W</button>
+                    <button type="button" class="range-btn" data-range="1M">1M</button>
+                    <button type="button" class="range-btn" data-range="1Y">1Y</button>
+                </div>
+                <div class="chart-type">
+                    <button type="button" class="chart-type-btn active" data-type="line">Line</button>
+                    <button type="button" class="chart-type-btn" data-type="candlestick">Candlestick</button>
+                </div>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="stockChart"></canvas>
+            </div>
+        </section>
+
+        <section class="predictions-section">
+            <h2 class="section-title">Predictions</h2>
+            <div class="prediction-cards">
+                <div class="prediction-card">
+                    <h3>Next-day price</h3>
+                    <p class="pred-value" id="nextDayPrice">—</p>
+                    <p class="pred-range" id="nextDayRange"></p>
+                </div>
+                <div class="prediction-card forecast-card">
+                    <h3>7-day forecast</h3>
+                    <div class="forecast-list" id="forecastList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-section">
+            <h2 class="section-title">Predicted vs Actual</h2>
+            <div class="chart-wrap comparison-chart">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+        </section>
+
+        <p class="status" id="status"></p>
+    </main>
+
+    <footer class="footer">
+        <p>Demo app. Simulated data. Not financial advice.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

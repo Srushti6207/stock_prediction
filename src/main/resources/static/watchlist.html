@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist — Stock Prediction</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1><a href="index.html" class="logo-link">Stock Prediction</a></h1>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="watchlist.html" class="nav-link active">Watchlist</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main page-content">
+        <h2 class="page-title">Watchlist</h2>
+        <p class="lead">Track your favourite symbols. Data is stored in your browser.</p>
+
+        <div class="watchlist-add">
+            <input type="text" id="watchlistSymbol" placeholder="e.g. AAPL, MSFT" maxlength="10">
+            <button type="button" id="watchlistAdd" class="btn btn-primary">Add</button>
+        </div>
+
+        <p class="status" id="watchlistStatus"></p>
+
+        <section class="content-block">
+            <h3>Your symbols</h3>
+            <ul id="watchlist" class="watchlist"></ul>
+            <p id="watchlistEmpty" class="muted">No symbols yet. Add one above.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Demo app. Simulated data. Not financial advice.</p>
+    </footer>
+
+    <script src="js/watchlist.js"></script>
+</body>
+</html>
